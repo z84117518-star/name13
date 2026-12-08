@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLANORA — Rejalashtirish, Loyihalar va Til O'rganish Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8faff;
+      --bg-hover: #eef2ff;
+      --bg-elevated: #ffffff;
+      --text-primary: #0b132b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --brand-primary: #4f46e5;
+      --brand-secondary: #2563eb;
+      --brand-accent: #059669;
+      --brand-warm: #d97706;
+      --brand-soft: #eef2ff;
+      --brand-soft-border: #c7d2fe;
+      --success-soft: #d1fae5;
+      --success-text: #065f46;
+      --warn-soft: #fef3c7;
+      --warn-text: #92400e;
+      --danger-soft: #ffe4e6;
+      --danger-text: #9f1239;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --shadow-xs: 0 1px 2px rgba(11, 19, 43, 0.05);
+      --shadow-sm: 0 4px 12px rgba(11, 19, 43, 0.06);
+      --shadow-md: 0 12px 28px rgba(11, 19, 43, 0.09);
+      --shadow-lg: 0 22px 48px rgba(11, 19, 43, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+      --header-h: 66px;
+      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg-app: #070c18;
+      --bg-surface: #0f172a;
+      --bg-subtle: #162036;
+      --bg-hover: #1e2c4a;
+      --bg-elevated: #121c31;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand-soft: rgba(79, 70, 229, 0.2);
+      --brand-soft-border: rgba(99, 102, 241, 0.45);
+      --success-soft: rgba(5, 150, 105, 0.22);
+      --success-text: #6ee7b7;
+      --warn-soft: rgba(217, 119, 6, 0.22);
+      --warn-text: #fcd34d;
+      --danger-soft: rgba(225, 29, 72, 0.22);
+      --danger-text: #fda4af;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 54px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.55;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      height: var(--header-h);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .site-header {
+        padding: 0 28px;
+      }
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.025em;
+      flex-shrink: 0;
+    }
+
+    .brand-logo .accent {
+      color: var(--brand-primary);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-link-btn:hover, .nav-link-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-pill-btn {
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .lang-pill-btn.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .icon-action-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all var(--transition);
+    }
+
+    .icon-action-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--brand-primary);
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(7, 12, 24, 0.55);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .mobile-drawer-backdrop.open {
+      display: flex;
+    }
+
+    .mobile-drawer {
+      width: min(320px, 88vw);
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-color);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+    }
+
+    .section-block {
+      padding: 28px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section-block {
+        padding: 40px 0;
+      }
+    }
+
+    .hero-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-surface) 55%, var(--bg-subtle) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .hero-card {
+        padding: 40px 36px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .hero-title {
+      margin: 10px 0 12px;
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 20px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 600px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--brand-primary);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-brand {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-soft-border);
+    }
+
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success-text);
+    }
+
+    .badge-warn {
+      background: var(--warn-soft);
+      color: var(--warn-text);
+    }
+
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .surface-card.interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-primary);
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .controls-bar {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.9rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+      transition: width 0.3s ease;
+    }
+
+    .demo-banner {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      color: var(--warn-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(7, 12, 24, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast-region {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 160;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100vw - 36px);
+    }
+
+    .toast-item {
+      padding: 11px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--brand-primary);
+      box-shadow: var(--shadow-md);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 24px 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header">
+    <a href="#top" class="brand-logo" onclick="scrollToSection('top'); return false;">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#4f46e5" />
+        <path d="M9.5 9H18.5C21.6 9 23.5 11 23.5 13.9C23.5 16.8 21.6 18.8 18.5 18.8H13.8V23H9.5V9ZM13.8 15.5H18C19.4 15.5 20.2 14.9 20.2 13.9C20.2 12.9 19.4 12.3 18 12.3H13.8V15.5Z" fill="#ffffff" />
+        <circle cx="24.5" cy="23.5" r="3.5" fill="#10b981" />
+      </svg>
+      <span>PLAN<span class="accent">ORA</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Asosiy menyu">
+      <button type="button" class="nav-link-btn" data-i18n="nav_catalog" onclick="scrollToSection('catalogSection')">Modullar</button>
+      <button type="button" class="nav-link-btn" data-i18n="nav_workspace" onclick="scrollToSection('workspaceSection')">Ish maydoni</button>
+      <button type="button" class="nav-link-btn" data-i18n="nav_about" onclick="scrollToSection('footerSection')">Haqida</button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-pill-group" role="group" aria-label="Tilni tanlash">
+        <button type="button" class="lang-pill-btn active" id="langPillUz" onclick="setUiLanguage('uz')">🇺🇿 UZ</button>
+        <button type="button" class="lang-pill-btn" id="langPillEn" onclick="setUiLanguage('en')">🇺🇸 EN</button>
+        <button type="button" class="lang-pill-btn" id="langPillRu" onclick="setUiLanguage('ru')">🇷🇺 RU</button>
+      </div>
+      <select id="headerLangSelect" class="field-select" style="width:auto; padding:6px 10px; font-size:0.82rem; font-weight:700;" aria-label="Interfeys tili" onchange="setUiLanguage(this.value)">
+        <option value="uz">O'zbekcha (UZ)</option>
+        <option value="en">English (EN)</option>
+        <option value="ru">Русский (RU)</option>
+      </select>
+      <button type="button" class="icon-action-btn" onclick="toggleTheme()" id="themeBtn" title="Mavzu" aria-label="Yorug' va qorong'i rejim">🌙</button>
+      <button type="button" class="icon-action-btn mobile-menu-btn" onclick="openMobileDrawer()" aria-label="Mobil menyu">☰</button>
+    </div>
+  </header>
+
+  <!-- Responsive Mobile Navigation Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="if(event.target===this) closeMobileDrawer()">
+    <aside class="mobile-drawer" aria-label="Mobil navigatsiya">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong data-i18n="drawer_title">Menyu va Sozlamalar</strong>
+        <button type="button" class="icon-action-btn" onclick="closeMobileDrawer()" aria-label="Yopish">✕</button>
+      </div>
+      <div>
+        <div class="badge badge-brand" style="margin-bottom:8px;" data-i18n="drawer_lang_label">Interfeys tili (UZ / EN / RU)</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="setUiLanguage('uz'); closeMobileDrawer();">🇺🇿 UZ</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="setUiLanguage('en'); closeMobileDrawer();">🇺🇸 EN</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" onclick="setUiLanguage('ru'); closeMobileDrawer();">🇷🇺 RU</button>
+        </div>
+      </div>
+      <div style="display:grid; gap:6px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-i18n="nav_catalog" onclick="closeMobileDrawer(); scrollToSection('catalogSection');">Modullar</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-i18n="nav_workspace" onclick="closeMobileDrawer(); scrollToSection('workspaceSection');">Ish maydoni</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-i18n="nav_about" onclick="closeMobileDrawer(); scrollToSection('footerSection');">Haqida</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top">
+    <section class="container">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-brand" data-i18n="hero_badge">REJALI ISHLASH • TIL O'RGANISH • LOYIHALAR</span>
+            <h1 class="hero-title" data-i18n="hero_title">G'oyalaringizni aniq reja va kundalik natijalarga aylantiring.</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Vazifalar, loyihalar, o'quv rejalari va til o'rganish modullarini yagona interfeysda boshqaring. Tilni istalgan vaqtda O'zbekcha, Inglizcha yoki Ruschaga o'zgartiring.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn btn-primary" data-i18n="hero_cta_primary" onclick="scrollToSection('workspaceSection')">Ish maydonini ochish</button>
+              <button type="button" class="btn btn-secondary" data-i18n="hero_cta_secondary" onclick="scrollToSection('catalogSection')">Modullarni ko'rish</button>
+            </div>
+          </div>
+
+          <div class="surface-card" style="background:var(--bg-elevated);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong data-i18n="stats_title">Kundalik ko'rsatkichlar</strong>
+              <span class="badge badge-success" data-i18n="stats_badge">Saqlanadi</span>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px; text-align:center;">
+              <div style="padding:10px; border-radius:var(--radius-sm); background:var(--bg-subtle);">
+                <div style="font-size:1.3rem; font-weight:800; color:var(--brand-primary);" id="statTotalCount">0</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="stat_total">Jami vazifa</div>
+              </div>
+              <div style="padding:10px; border-radius:var(--radius-sm); background:var(--bg-subtle);">
+                <div style="font-size:1.3rem; font-weight:800; color:var(--brand-accent);" id="statDoneCount">0</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="stat_done">Bajarildi</div>
+              </div>
+              <div style="padding:10px; border-radius:var(--radius-sm); background:var(--bg-subtle);">
+                <div style="font-size:1.3rem; font-weight:800; color:var(--brand-secondary);" id="statPctValue">0%</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);" data-i18n="stat_pct">Jarayon</div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="heroProgressFill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable & Filterable Modules Catalog -->
+    <section id="catalogSection" class="section-block container">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:16px;">
+        <div>
+          <h2 style="margin:0; font-size:1.5rem; font-weight:800;" data-i18n="catalog_heading">Interaktiv modullar va yo'nalishlar</h2>
+          <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="catalog_sub">Kalit so'z yoki yo'nalish bo'yicha qidiring va batafsil ma'lumotni oching.</p>
+        </div>
+        <span class="badge badge-brand" id="catalogCountLabel">0 modul</span>
+      </div>
+
+      <div class="controls-bar">
+        <input type="search" id="catalogSearchInput" class="field-input" placeholder="Modullarni qidirish..." oninput="renderCatalog()" />
+        <select id="catalogCategorySelect" class="field-select" onchange="renderCatalog()"></select>
+        <select id="catalogStatusSelect" class="field-select" onchange="renderCatalog()"></select>
+      </div>
+
+      <div class="cards-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- Interactive Workspace & Planner -->
+    <section id="workspaceSection" class="section-block container">
+      <div style="margin-bottom:16px;">
+        <h2 style="margin:0; font-size:1.5rem; font-weight:800;" data-i18n="workspace_heading">Shaxsiy reja va vazifalar maydoni</h2>
+        <p style="margin:4px 0 0; color:var(--text-secondary); font-size:0.9rem;" data-i18n="workspace_sub">Yangi vazifa qo'shing, holatini o'zgartiring yoki o'chiring. Ma'lumotlar brauzerda saqlanadi.</p>
+      </div>
+
+      <div class="demo-banner" data-i18n="demo_notice">
+        Demo eslatma: Barcha vazifalar va til sozlamalari faqat ushbu brauzer xotirasida (localStorage) saqlanadi; tashqi server yoki pullik to'lov ulanmagan.
+      </div>
+
+      <div class="workspace-grid">
+        <form class="surface-card" onsubmit="handleAddTask(event)" style="display:grid; gap:12px; align-content:start;">
+          <h3 style="margin:0; font-size:1.05rem; font-weight:800;" data-i18n="form_title">Yangi vazifa yoki reja qo'shish</h3>
+          <div>
+            <label for="taskTitleInput" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;" data-i18n="form_label_name">Sarlavha</label>
+            <input type="text" id="taskTitleInput" class="field-input" required placeholder="Masalan: Inglizcha 20 ta so'z yodlash" />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label for="taskCatInput" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;" data-i18n="form_label_cat">Yo'nalish</label>
+              <select id="taskCatInput" class="field-select"></select>
+            </div>
+            <div>
+              <label for="taskPriorityInput" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;" data-i18n="form_label_prio">Muhimlik</label>
+              <select id="taskPriorityInput" class="field-select"></select>
+            </div>
+          </div>
+          <div>
+            <label for="taskNoteInput" style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:4px;" data-i18n="form_label_note">Qisqa izoh</label>
+            <textarea id="taskNoteInput" rows="2" class="field-textarea" placeholder="Bajarish qadamlari..."></textarea>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-sm" data-i18n="form_submit">Qo'shish</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-i18n="form_reset" onclick="resetDemoTasks()">Standart ro'yxatga qaytarish</button>
+          </div>
+        </form>
+
+        <div class="surface-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:1.05rem; font-weight:800;" data-i18n="tasks_list_heading">Faol ro'yxat</h3>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="filterAllBtn" onclick="setTaskFilter('all')">Barchasi</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="filterOpenBtn" onclick="setTaskFilter('open')">Jarayonda</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="filterDoneBtn" onclick="setTaskFilter('done')">Bajarilgan</button>
+            </div>
+          </div>
+          <div id="userTasksList" style="display:grid; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModalBackdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitleText">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
+        <div>
+          <span class="badge badge-brand" id="modalCatBadge">Modul</span>
+          <h3 id="modalTitleText" style="margin:6px 0 0; font-size:1.25rem; font-weight:800;"></h3>
+        </div>
+        <button type="button" class="icon-action-btn" onclick="closeDetailModal()" aria-label="Yopish">✕</button>
+      </div>
+      <p id="modalDescText" style="margin:0 0 14px; color:var(--text-secondary); font-size:0.92rem;"></p>
+      <div style="padding:12px; border-radius:var(--radius-sm); background:var(--bg-subtle); border:1px solid var(--border-color); margin-bottom:16px;">
+        <div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); margin-bottom:6px;" data-i18n="modal_steps_label">ASOSIY QADAMLAR</div>
+        <ul id="modalStepsList" style="margin:0; padding-left:18px; font-size:0.88rem; display:grid; gap:4px;"></ul>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-primary btn-sm" id="modalAddTaskBtn" data-i18n="modal_add_btn">Rejaga vazifa sifatida qo'shish</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeDetailModal()" data-i18n="modal_close_btn">Yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footerSection">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div>
+        <strong>PLANORA</strong> — <span data-i18n="footer_tagline">Rejali ishlash, loyihalar va til o'rganish platformasi (Demo).</span>
+      </div>
+      <div data-i18n="footer_copy">© 2026 PLANORA. Mahalliy brauzer xotirasi (localStorage) asosidagi demo versiya.</div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'planora_multilang_app_v1';
+    const LANG_KEY = 'planora_ui_lang';
+
+    const I18N = {
+      uz: {
+        doc_title: "PLANORA — Rejalashtirish, Loyihalar va Til O'rganish Platformasi",
+        nav_catalog: 'Modullar',
+        nav_workspace: 'Ish maydoni',
+        nav_about: 'Haqida',
+        drawer_title: 'Menyu va Sozlamalar',
+        drawer_lang_label: 'Interfeys tili (UZ / EN / RU)',
+        hero_badge: "REJALI ISHLASH • TIL O'RGANISH • LOYIHALAR",
+        hero_title: "G'oyalaringizni aniq reja va kundalik natijalarga aylantiring.",
+        hero_subtitle: "Vazifalar, loyihalar, o'quv rejalari va til o'rganish modullarini yagona interfeysda boshqaring. Tilni istalgan vaqtda O'zbekcha, Inglizcha yoki Ruschaga o'zgartiring.",
+        hero_cta_primary: "Ish maydonini ochish",
+        hero_cta_secondary: "Modullarni ko'rish",
+        stats_title: "Kundalik ko'rsatkichlar",
+        stats_badge: 'Saqlanadi',
+        stat_total: 'Jami vazifa',
+        stat_done: 'Bajarildi',
+        stat_pct: 'Jarayon',
+        catalog_heading: "Interaktiv modullar va yo'nalishlar",
+        catalog_sub: "Kalit so'z yoki yo'nalish bo'yicha qidiring va batafsil ma'lumotni oching.",
+        search_placeholder: "Modullarni qidirish (masalan: inglizcha, sprint, reja)...",
+        cat_all: "Barcha yo'nalishlar",
+        cat_lang: "Til o'rganish",
+        cat_planning: 'Rejalashtirish',
+        cat_projects: 'Loyihalar',
+        status_all: 'Barcha holatlar',
+        status_active: 'Faol modul',
+        status_starter: "Boshlang'ich",
+        workspace_heading: "Shaxsiy reja va vazifalar maydoni",
+        workspace_sub: "Yangi vazifa qo'shing, holatini o'zgartiring yoki o'chiring. Ma'lumotlar brauzerda saqlanadi.",
+        demo_notice: "Demo eslatma: Barcha vazifalar va til sozlamalari faqat ushbu brauzer xotirasida (localStorage) saqlanadi; tashqi server yoki pullik to'lov ulanmagan.",
+        form_title: "Yangi vazifa yoki reja qo'shish",
+        form_label_name: 'Sarlavha',
+        form_placeholder_name: "Masalan: Inglizcha 20 ta so'z yodlash",
+        form_label_cat: "Yo'nalish",
+        form_label_prio: 'Muhimlik',
+        prio_high: 'Yuqori',
+        prio_medium: "O'rta",
+        prio_low: 'Past',
+        form_label_note: 'Qisqa izoh',
+        form_placeholder_note: 'Bajarish qadamlari...',
+        form_submit: "Qo'shish",
+        form_reset: "Standart ro'yxatga qaytarish",
+        tasks_list_heading: "Faol ro'yxat",
+        filter_all: 'Barchasi',
+        filter_open: 'Jarayonda',
+        filter_done: 'Bajarilgan',
+        modal_steps_label: 'ASOSIY QADAMLAR',
+        modal_add_btn: "Rejaga vazifa sifatida qo'shish",
+        modal_close_btn: 'Yopish',
+        footer_tagline: "Rejali ishlash, loyihalar va til o'rganish platformasi (Demo).",
+        footer_copy: "© 2026 PLANORA. Mahalliy brauzer xotirasi (localStorage) asosidagi demo versiya.",
+        card_details: 'Batafsil',
+        card_add: 'Rejaga ol',
+        task_done_badge: 'Bajarildi',
+        task_open_badge: 'Jarayonda',
+        task_delete: "O'chirish",
+        toast_lang_changed: "Interfeys tili O'zbekchaga o'zgartirildi.",
+        toast_task_added: "Vazifa ro'yxatga qo'shildi.",
+        toast_task_deleted: "Vazifa o'chirildi.",
+        toast_reset: "Standart vazifalar tiklandi.",
+        empty_catalog: "Qidiruv yoki filtr bo'yicha mos modul topilmadi.",
+        empty_tasks: "Ushbu filtr bo'yicha vazifalar yo'q."
+      },
+      en: {
+        doc_title: 'PLANORA — Planning, Projects & Language Learning Platform',
+        nav_catalog: 'Modules',
+        nav_workspace: 'Workspace',
+        nav_about: 'About',
+        drawer_title: 'Menu & Preferences',
+        drawer_lang_label: 'Interface Language (UZ / EN / RU)',
+        hero_badge: 'STRUCTURED PLANNING • LANGUAGES • PROJECTS',
+        hero_title: 'Turn your ideas into clear plans and daily progress.',
+        hero_subtitle: 'Manage tasks, projects, study plans, and language modules in one clean interface. Switch between Uzbek, English, and Russian anytime.',
+        hero_cta_primary: 'Open Workspace',
+        hero_cta_secondary: 'Browse Modules',
+        stats_title: 'Daily Overview',
+        stats_badge: 'Saved Locally',
+        stat_total: 'Total Tasks',
+        stat_done: 'Completed',
+        stat_pct: 'Progress',
+        catalog_heading: 'Interactive Modules & Tracks',
+        catalog_sub: 'Search by keyword or filter by track and open module details.',
+        search_placeholder: 'Search modules (e.g., English, sprint, planner)...',
+        cat_all: 'All Categories',
+        cat_lang: 'Language Learning',
+        cat_planning: 'Planning',
+        cat_projects: 'Projects',
+        status_all: 'All Statuses',
+        status_active: 'Active Track',
+        status_starter: 'Starter Track',
+        workspace_heading: 'Personal Plan & Task Workspace',
+        workspace_sub: 'Add tasks, toggle completion, or remove items. Changes persist in localStorage.',
+        demo_notice: 'Demo Notice: Tasks and UI language are stored locally in your browser (localStorage) for demo purposes; no external backend or real payment is connected.',
+        form_title: 'Add New Task or Plan Item',
+        form_label_name: 'Title',
+        form_placeholder_name: 'Example: Review 20 English vocabulary words',
+        form_label_cat: 'Category',
+        form_label_prio: 'Priority',
+        prio_high: 'High',
+        prio_medium: 'Medium',
+        prio_low: 'Low',
+        form_label_note: 'Short Note',
+        form_placeholder_note: 'Action steps...',
+        form_submit: 'Add Task',
+        form_reset: 'Reset Default Tasks',
+        tasks_list_heading: 'Task List',
+        filter_all: 'All',
+        filter_open: 'Open',
+        filter_done: 'Completed',
+        modal_steps_label: 'KEY STEPS',
+        modal_add_btn: 'Add as Task',
+        modal_close_btn: 'Close',
+        footer_tagline: 'Structured planning, projects, and language learning platform (Demo).',
+        footer_copy: '© 2026 PLANORA. Local browser storage (localStorage) demo application.',
+        card_details: 'Details',
+        card_add: 'Add to Plan',
+        task_done_badge: 'Completed',
+        task_open_badge: 'In Progress',
+        task_delete: 'Delete',
+        toast_lang_changed: 'Interface language switched to English.',
+        toast_task_added: 'Task added to your list.',
+        toast_task_deleted: 'Task removed.',
+        toast_reset: 'Default tasks restored.',
+        empty_catalog: 'No modules match your search or filter.',
+        empty_tasks: 'No tasks match this filter.'
+      },
+      ru: {
+        doc_title: 'PLANORA — Платформа планирования, проектов и изучения языков',
+        nav_catalog: 'Модули',
+        nav_workspace: 'Рабочая зона',
+        nav_about: 'О платформе',
+        drawer_title: 'Меню и настройки',
+        drawer_lang_label: 'Язык интерфейса (UZ / EN / RU)',
+        hero_badge: 'ПЛАНИРОВАНИЕ • ЯЗЫКИ • ПРОЕКТЫ',
+        hero_title: 'Превращайте идеи в чёткие планы и ежедневный прогресс.',
+        hero_subtitle: 'Управляйте задачами, проектами, планами и языковыми модулями в одном интерфейсе. Переключайте язык на узбекский, английский или русский в любой момент.',
+        hero_cta_primary: 'Открыть рабочую зону',
+        hero_cta_secondary: 'Смотреть модули',
+        stats_title: 'Дневная сводка',
+        stats_badge: 'Сохраняется',
+        stat_total: 'Всего задач',
+        stat_done: 'Выполнено',
+        stat_pct: 'Прогресс',
+        catalog_heading: 'Интерактивные модули и направления',
+        catalog_sub: 'Ищите по ключевому слову или фильтруйте по направлению и открывайте детали.',
+        search_placeholder: 'Поиск модулей (например: английский, спринт, план)...',
+        cat_all: 'Все категории',
+        cat_lang: 'Изучение языков',
+        cat_planning: 'Планирование',
+        cat_projects: 'Проекты',
+        status_all: 'Все статусы',
+        status_active: 'Активный курс',
+        status_starter: 'Базовый курс',
+        workspace_heading: 'Личный план и список задач',
+        workspace_sub: 'Добавляйте задачи, отмечайте выполнение и удаляйте лишнее. Данные сохраняются в браузере.',
+        demo_notice: 'Демо-уведомление: Задачи и язык интерфейса сохраняются локально в браузере (localStorage); внешний сервер и реальная оплата не подключены.',
+        form_title: 'Добавить задачу или пункт плана',
+        form_label_name: 'Название',
+        form_placeholder_name: 'Например: Повторить 20 английских слов',
+        form_label_cat: 'Категория',
+        form_label_prio: 'Приоритет',
+        prio_high: 'Высокий',
+        prio_medium: 'Средний',
+        prio_low: 'Низкий',
+        form_label_note: 'Краткая заметка',
+        form_placeholder_note: 'Шаги выполнения...',
+        form_submit: 'Добавить',
+        form_reset: 'Сбросить задачи',
+        tasks_list_heading: 'Список задач',
+        filter_all: 'Все',
+        filter_open: 'В работе',
+        filter_done: 'Готово',
+        modal_steps_label: 'ОСНОВНЫЕ ШАГИ',
+        modal_add_btn: 'Добавить в задачи',
+        modal_close_btn: 'Закрыть',
+        footer_tagline: 'Платформа планирования, проектов и изучения языков (Демо).',
+        footer_copy: '© 2026 PLANORA. Демо-приложение с сохранением в localStorage.',
+        card_details: 'Подробнее',
+        card_add: 'В задачи',
+        task_done_badge: 'Выполнено',
+        task_open_badge: 'В работе',
+        task_delete: 'Удалить',
+        toast_lang_changed: 'Язык интерфейса изменён на русский.',
+        toast_task_added: 'Задача добавлена в список.',
+        toast_task_deleted: 'Задача удалена.',
+        toast_reset: 'Список задач восстановлен.',
+        empty_catalog: 'По вашему запросу или фильтру модули не найдены.',
+        empty_tasks: 'Нет задач для выбранного фильтра.'
+      }
+    };
+
+    const MODULES_DATA = [
+      {
+        id: 'mod-en-basics',
+        category: 'lang',
+        status: 'active',
+        title: {
+          uz: "Ingliz tili: Kundalik lug'at va muloqot",
+          en: 'English Track: Everyday Vocabulary & Dialogue',
+          ru: 'Английский язык: Базовый словарь и диалоги'
+        },
+        desc: {
+          uz: "Sayohat, ish va kundalik suhbatlar uchun amaliy so'z boyligi hamda qisqa iboralar to'plami.",
+          en: 'Practical vocabulary sets and everyday conversation patterns for work, travel, and daily routines.',
+          ru: 'Практический словарный запас и разговорные фразы для работы, путешествий и общения.'
+        },
+        steps: {
+          uz: ["Kuniga 15 ta yangi so'z va misol gapni ko'rib chiqing", "Ovozli talaffuzni takrorlang", "Kechqurun kartochkalar orqali sinab ko'ring"],
+          en: ['Review 15 new words with example sentences', 'Practice spoken pronunciation aloud', 'Test recall with flashcards in the evening'],
+          ru: ['Изучите 15 новых слов с примерами предложений', 'Проговорите произношение вслух', 'Проверьте себя по карточкам вечером']
+        }
+      },
+      {
+        id: 'mod-ru-phrase',
+        category: 'lang',
+        status: 'active',
+        title: {
+          uz: "Rus tili: Ishbilarmon va kundalik nutq",
+          en: 'Russian Track: Workplace & Daily Phrases',
+          ru: 'Русский язык: Деловая и повседневная речь'
+        },
+        desc: {
+          uz: "Yozishmalar, uchrashuvlar va kundalik vaziyatlar uchun tuzilgan ruscha iboralar va grammatika eslatmalari.",
+          en: 'Structured Russian phrases and grammar notes for messages, meetings, and everyday situations.',
+          ru: 'Структурированные фразы и заметки по грамматике для переписки, встреч и повседневных задач.'
+        },
+        steps: {
+          uz: ["Haftalik mavzu bo'yicha 10 ta foydali iborani tanlang", "Gap tuzish mashqini bajaring", "Natijani ish rejasiga kiriting"],
+          en: ['Pick 10 core expressions for the weekly topic', 'Write short example sentences', 'Log practice into your daily plan'],
+          ru: ['Выберите 10 полезных фраз по теме недели', 'Составьте короткие примеры предложений', 'Отметьте практику в дневном плане']
+        }
+      },
+      {
+        id: 'mod-sprint-plan',
+        category: 'planning',
+        status: 'active',
+        title: {
+          uz: 'Haftalik Sprint va Diqqat Rejasi',
+          en: 'Weekly Sprint & Focus Planner',
+          ru: 'Недельный спринт и план фокуса'
+        },
+        desc: {
+          uz: "Haftalik ustuvor maqsadlarni belgilash, vaqtni taqsimlash va yakuniy tahlil uchun qulay reja moduli.",
+          en: 'A structured weekly planner for setting top priorities, time-blocking focus hours, and reviewing progress.',
+          ru: 'Удобный недельный план для приоритизации задач, тайм-блокинга и подведения итогов.'
+        },
+        steps: {
+          uz: ['Haftaning 3 ta asosiy natijasini yozing', 'Har kun uchun aniq vaqt oraligʻini ajrating', 'Juma kuni bajarilgan ishlarni sarhisob qiling'],
+          en: ['Define 3 primary outcomes for the week', 'Assign clear focus blocks each day', 'Run a short review on Friday'],
+          ru: ['Определите 3 главных результата недели', 'Выделите блоки фокуса на каждый день', 'Подведите итоги в пятницу']
+        }
+      },
+      {
+        id: 'mod-launch-proj',
+        category: 'projects',
+        status: 'starter',
+        title: {
+          uz: "Loyiha bosqichlari va nazorat ro'yxati",
+          en: 'Project Milestones & Launch Checklist',
+          ru: 'Этапы проекта и чек-лист запуска'
+        },
+        desc: {
+          uz: "G'oyadan natijagacha bo'lgan bosqichlarni ketma-ket bo'lib chiqish va muddatlarni kuzatish moduli.",
+          en: 'Break multi-step projects from idea to completion with clear milestones and deadline tracking.',
+          ru: 'Разбивка многоэтапных проектов от идеи до запуска с контролем сроков и вех.'
+        },
+        steps: {
+          uz: ['Loyiha maqsadi va yakuniy natijani aniqlang', '3–5 ta asosiy bosqichga ajrating', 'Har bir bosqichga masʼul vazifalar qoʻshing'],
+          en: ['Clarify project scope and deliverable', 'Split work into 3–5 milestones', 'Add actionable tasks under each milestone'],
+          ru: ['Уточните цель и финальный результат проекта', 'Разделите работу на 3–5 ключевых этапов', 'Добавьте конкретные задачи к каждому этапу']
+        }
+      },
+      {
+        id: 'mod-habit-grid',
+        category: 'planning',
+        status: 'starter',
+        title: {
+          uz: "Kundalik odatlar va izchillik tizimi",
+          en: 'Daily Habits & Consistency Tracker',
+          ru: 'Трекер ежедневных привычек'
+        },
+        desc: {
+          uz: "O'qish, mashq va til o'rganish kabi kundalik odatlarni uzluksiz davom ettirish uchun amaliy yondashuv.",
+          en: 'Build steady daily routines for reading, exercise, and language practice without burnout.',
+          ru: 'Формирование регулярных привычек для чтения, спорта и изучения языков без перегрузки.'
+        },
+        steps: {
+          uz: ['Kundalik 1–2 ta kichik odatni tanlang', 'Qulay vaqt bilan bogʻlang', 'Haftalik izchillik foizini tekshiring'],
+          en: ['Choose 1–2 small daily habits', 'Anchor each habit to a fixed time', 'Check weekly consistency'],
+          ru: ['Выберите 1–2 небольшие ежедневные привычки', 'Привяжите привычку к удобному времени', 'Проверяйте регулярность каждую неделю']
+        }
+      },
+      {
+        id: 'mod-study-roadmap',
+        category: 'lang',
+        status: 'starter',
+        title: {
+          uz: "1–3 oylik bosqichma-bosqich o'quv rejasi",
+          en: '1–3 Month Structured Study Roadmap',
+          ru: 'Учебный план на 1–3 месяца'
+        },
+        desc: {
+          uz: "Kunlik vaqt imkoniyatiga moslashtirilgan bosqichma-bosqich o'qish rejasi (natija muntazam mashqqa bog'liq).",
+          en: 'Adaptable study milestones paced by daily time availability (progress depends on consistent practice).',
+          ru: 'Гибкий учебный план с опорой на ежедневное время (результат зависит от регулярной практики).'
+        },
+        steps: {
+          uz: ['Kuniga ajrata oladigan daqiqani belgilang', "Haftalik mavzu va takrorlash kunini ajrating", "Har hafta yakunida natijani baholang"],
+          en: ['Set realistic daily study minutes', 'Reserve weekly review days', 'Evaluate progress at the end of each week'],
+          ru: ['Определите реальное число минут в день', 'Запланируйте дни повторения каждую неделю', 'Оценивайте прогресс в конце недели']
+        }
+      }
+    ];
+
+    function defaultTasks() {
+      return [
+        {
+          id: 'tsk-1',
+          title: {
+            uz: "Inglizcha 15 ta yangi so'z va iborani o'rganish",
+            en: 'Learn 15 new English words and phrases',
+            ru: 'Выучить 15 новых английских слов и фраз'
+          },
+          category: 'lang',
+          priority: 'high',
+          note: {
+            uz: 'Misol gaplar bilan birga takrorlash',
+            en: 'Practice with short example sentences',
+            ru: 'Повторить с примерами предложений'
+          },
+          done: false
+        },
+        {
+          id: 'tsk-2',
+          title: {
+            uz: 'Haftalik loyiha vazifalarini tartiblash',
+            en: 'Organize weekly project deliverables',
+            ru: 'Упорядочить задачи проекта на неделю'
+          },
+          category: 'projects',
+          priority: 'medium',
+          note: {
+            uz: 'Birinchi navbatdagi vazifalarni ajratish',
+            en: 'Highlight top-priority items first',
+            ru: 'Выделить приоритетные задачи'
+          },
+          done: false
+        },
+        {
+          id: 'tsk-3',
+          title: {
+            uz: 'Kundalik 20 daqiqa mutolaa',
+            en: 'Read for 20 minutes today',
+            ru: 'Почитать 20 минут сегодня'
+          },
+          category: 'planning',
+          priority: 'low',
+          note: {
+            uz: 'Qisqa xulosa yozib qoʻyish',
+            en: 'Write a brief summary note',
+            ru: 'Записать краткий вывод'
+          },
+          done: true
+        }
+      ];
+    }
+
+    let currentLang = 'uz';
+    let currentTaskFilter = 'all';
+    let tasksState = [];
+
+    function t(key) {
+      const pack = I18N[currentLang] || I18N.uz;
+      return pack[key] || I18N.uz[key] || key;
+    }
+
+    function pickLocalized(objOrStr) {
+      if (typeof objOrStr === 'string') return objOrStr;
+      if (!objOrStr) return '';
+      return objOrStr[currentLang] || objOrStr.uz || objOrStr.en || '';
+    }
+
+    function loadSavedState() {
+      const savedLang = localStorage.getItem(LANG_KEY);
+      if (savedLang && I18N[savedLang]) {
+        currentLang = savedLang;
+      }
+
+      const savedTheme = localStorage.getItem('planora_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+      }
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
+            tasksState = parsed.tasks;
+            return;
+          }
+        }
+      } catch (e) {
+        // Fallback to default tasks
+      }
+      tasksState = defaultTasks();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks: tasksState }));
+      } catch (e) {
+        showToast('localStorage error');
+      }
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t('doc_title');
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      const searchInput = document.getElementById('catalogSearchInput');
+      if (searchInput) searchInput.placeholder = t('search_placeholder');
+
+      const titleInput = document.getElementById('taskTitleInput');
+      if (titleInput) titleInput.placeholder = t('form_placeholder_name');
+
+      const noteInput = document.getElementById('taskNoteInput');
+      if (noteInput) noteInput.placeholder = t('form_placeholder_note');
+
+      const catFilter = document.getElementById('catalogCategorySelect');
+      const prevCat = catFilter ? catFilter.value : 'all';
+      if (catFilter) {
+        catFilter.innerHTML = `
+          <option value="all">${t('cat_all')}</option>
+          <option value="lang">${t('cat_lang')}</option>
+          <option value="planning">${t('cat_planning')}</option>
+          <option value="projects">${t('cat_projects')}</option>
+        `;
+        catFilter.value = ['all', 'lang', 'planning', 'projects'].includes(prevCat) ? prevCat : 'all';
+      }
+
+      const statusFilter = document.getElementById('catalogStatusSelect');
+      const prevStatus = statusFilter ? statusFilter.value : 'all';
+      if (statusFilter) {
+        statusFilter.innerHTML = `
+          <option value="all">${t('status_all')}</option>
+          <option value="active">${t('status_active')}</option>
+          <option value="starter">${t('status_starter')}</option>
+        `;
+        statusFilter.value = ['all', 'active', 'starter'].includes(prevStatus) ? prevStatus : 'all';
+      }
+
+      const taskCatSelect = document.getElementById('taskCatInput');
+      const prevTaskCat = taskCatSelect ? taskCatSelect.value : 'lang';
+      if (taskCatSelect) {
+        taskCatSelect.innerHTML = `
+          <option value="lang">${t('cat_lang')}</option>
+          <option value="planning">${t('cat_planning')}</option>
+          <option value="projects">${t('cat_projects')}</option>
+        `;
+        taskCatSelect.value = ['lang', 'planning', 'projects'].includes(prevTaskCat) ? prevTaskCat : 'lang';
+      }
+
+      const taskPrioSelect = document.getElementById('taskPriorityInput');
+      const prevPrio = taskPrioSelect ? taskPrioSelect.value : 'high';
+      if (taskPrioSelect) {
+        taskPrioSelect.innerHTML = `
+          <option value="high">${t('prio_high')}</option>
+          <option value="medium">${t('prio_medium')}</option>
+          <option value="low">${t('prio_low')}</option>
+        `;
+        taskPrioSelect.value = ['high', 'medium', 'low'].includes(prevPrio) ? prevPrio : 'high';
+      }
+
+      document.getElementById('filterAllBtn').textContent = t('filter_all');
+      document.getElementById('filterOpenBtn').textContent = t('filter_open');
+      document.getElementById('filterDoneBtn').textContent = t('filter_done');
+
+      const headerSel = document.getElementById('headerLangSelect');
+      if (headerSel) headerSel.value = currentLang;
+
+      document.getElementById('langPillUz')?.classList.toggle('active', currentLang === 'uz');
+      document.getElementById('langPillEn')?.classList.toggle('active', currentLang === 'en');
+      document.getElementById('langPillRu')?.classList.toggle('active', currentLang === 'ru');
+    }
+
+    function setUiLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      applyTranslations();
+      renderCatalog();
+      renderTasks();
+      updateStats();
+      showToast(t('toast_lang_changed'));
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('planora_theme', next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+
+    function openMobileDrawer() {
+      document.getElementById('mobileDrawerBackdrop').classList.add('open');
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById('mobileDrawerBackdrop').classList.remove('open');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function categoryLabel(cat) {
+      if (cat === 'lang') return t('cat_lang');
+      if (cat === 'projects') return t('cat_projects');
+      return t('cat_planning');
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById('catalogSearchInput')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('catalogCategorySelect')?.value || 'all';
+      const st = document.getElementById('catalogStatusSelect')?.value || 'all';
+
+      const filtered = MODULES_DATA.filter((item) => {
+        const titleStr = pickLocalized(item.title).toLowerCase();
+        const descStr = pickLocalized(item.desc).toLowerCase();
+        const matchQ = !q || titleStr.includes(q) || descStr.includes(q);
+        const matchCat = cat === 'all' || item.category === cat;
+        const matchSt = st === 'all' || item.status === st;
+        return matchQ && matchCat && matchSt;
+      });
+
+      const countEl = document.getElementById('catalogCountLabel');
+      if (countEl) countEl.textContent = `${filtered.length} / ${MODULES_DATA.length}`;
+
+      const grid = document.getElementById('catalogGrid');
+      if (!grid) return;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="surface-card" style="color:var(--text-muted);">${t('empty_catalog')}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const statusBadge = item.status === 'active' ? t('status_active') : t('status_starter');
+        return `
+          <article class="surface-card interactive" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <span class="badge badge-brand">${categoryLabel(item.category)}</span>
+                <span class="badge badge-success">${statusBadge}</span>
+              </div>
+              <h3 style="margin:0 0 8px; font-size:1.05rem; font-weight:800;">${pickLocalized(item.title)}</h3>
+              <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-secondary);">${pickLocalized(item.desc)}</p>
+            </div>
+            <div style="display:flex; gap:8px; padding-top:10px; border-top:1px solid var(--border-color);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="addModuleToTasks('${item.id}')">${t('card_add')}</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openModuleModal('${item.id}')">${t('card_details')}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModuleModal(id) {
+      const mod = MODULES_DATA.find((m) => m.id === id);
+      if (!mod) return;
+      document.getElementById('modalCatBadge').textContent = categoryLabel(mod.category);
+      document.getElementById('modalTitleText').textContent = pickLocalized(mod.title);
+      document.getElementById('modalDescText').textContent = pickLocalized(mod.desc);
+
+      const steps = mod.steps[currentLang] || mod.steps.uz || [];
+      document.getElementById('modalStepsList').innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+
+      const addBtn = document.getElementById('modalAddTaskBtn');
+      addBtn.onclick = () => {
+        addModuleToTasks(mod.id);
+        closeDetailModal();
+      };
+
+      document.getElementById('detailModalBackdrop').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModalBackdrop').classList.remove('open');
+    }
+
+    function addModuleToTasks(modId) {
+      const mod = MODULES_DATA.find((m) => m.id === modId);
+      if (!mod) return;
+      tasksState.unshift({
+        id: 'tsk-' + Date.now(),
+        title: { ...mod.title },
+        category: mod.category,
+        priority: 'high',
+        note: { ...mod.desc },
+        done: false
+      });
+      persistState();
+      renderTasks();
+      updateStats();
+      showToast(t('toast_task_added'));
+    }
+
+    function handleAddTask(event) {
+      event.preventDefault();
+      const titleInp = document.getElementById('taskTitleInput');
+      const catSel = document.getElementById('taskCatInput');
+      const prioSel = document.getElementById('taskPriorityInput');
+      const noteInp = document.getElementById('taskNoteInput');
+
+      const rawTitle = (titleInp.value || '').trim();
+      if (!rawTitle) return;
+      const rawNote = (noteInp.value || '').trim();
+
+      tasksState.unshift({
+        id: 'tsk-' + Date.now(),
+        title: { uz: rawTitle, en: rawTitle, ru: rawTitle },
+        category: catSel.value,
+        priority: prioSel.value,
+        note: { uz: rawNote, en: rawNote, ru: rawNote },
+        done: false
+      });
+
+      titleInp.value = '';
+      noteInp.value = '';
+      persistState();
+      renderTasks();
+      updateStats();
+      showToast(t('toast_task_added'));
+    }
+
+    function setTaskFilter(filterName) {
+      currentTaskFilter = filterName;
+      renderTasks();
+    }
+
+    function toggleTaskDone(id) {
+      const item = tasksState.find((t) => t.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      persistState();
+      renderTasks();
+      updateStats();
+    }
+
+    function deleteTask(id) {
+      tasksState = tasksState.filter((t) => t.id !== id);
+      persistState();
+      renderTasks();
+      updateStats();
+      showToast(t('toast_task_deleted'));
+    }
+
+    function resetDemoTasks() {
+      tasksState = defaultTasks();
+      persistState();
+      renderTasks();
+      updateStats();
+      showToast(t('toast_reset'));
+    }
+
+    function renderTasks() {
+      const listEl = document.getElementById('userTasksList');
+      if (!listEl) return;
+
+      const items = tasksState.filter((item) => {
+        if (currentTaskFilter === 'open') return !item.done;
+        if (currentTaskFilter === 'done') return item.done;
+        return true;
+      });
+
+      if (!items.length) {
+        listEl.innerHTML = `<div style="padding:14px; border-radius:var(--radius-sm); background:var(--bg-subtle); color:var(--text-muted); font-size:0.88rem;">${t('empty_tasks')}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((item) => {
+        const noteText = pickLocalized(item.note);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding:12px; border-radius:var(--radius-sm); background:var(--bg-subtle); border:1px solid var(--border-color);">
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; flex:1;">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTaskDone('${item.id}')" style="margin-top:3px; width:16px; height:16px;" />
+              <div>
+                <div style="font-weight:700; font-size:0.92rem; ${item.done ? 'text-decoration:line-through; opacity:0.65;' : ''}">${pickLocalized(item.title)}</div>
+                ${noteText ? `<div style="font-size:0.8rem; color:var(--text-secondary); margin-top:2px;">${noteText}</div>` : ''}
+                <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="badge badge-brand">${categoryLabel(item.category)}</span>
+                  <span class="badge ${item.done ? 'badge-success' : 'badge-warn'}">${item.done ? t('task_done_badge') : t('task_open_badge')}</span>
+                </div>
+              </div>
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="deleteTask('${item.id}')">${t('task_delete')}</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateStats() {
+      const total = tasksState.length;
+      const done = tasksState.filter((item) => item.done).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('statTotalCount').textContent = String(total);
+      document.getElementById('statDoneCount').textContent = String(done);
+      document.getElementById('statPctValue').textContent = `${pct}%`;
+      document.getElementById('heroProgressFill').style.width = `${pct}%`;
+    }
+
+    function showToast(msg) {
+      const region = document.getElementById('toastRegion');
+      if (!region) return;
+      const toast = document.createElement('div');
+      toast.className = 'toast-item';
+      toast.textContent = msg;
+      region.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        closeMobileDrawer();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      applyTranslations();
+      renderCatalog();
+      renderTasks();
+      updateStats();
+    });
+  </script>
+</body>
+</html>
